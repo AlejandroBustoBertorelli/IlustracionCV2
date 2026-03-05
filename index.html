@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Valentina Rocío Méndez Albornoz</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Georgia', serif; color: #2a2a2a; background: #fff; font-size: 10.5pt; line-height: 1.5; }
+
+/* DEMO BANNER */
+.demo-banner {
+  background: linear-gradient(135deg, #ff6b35, #f7c59f);
+  color: #1a1a1a;
+  text-align: center;
+  padding: 14px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  border-bottom: 3px solid #e85d04;
+}
+.demo-banner .demo-title {
+  font-size: 13pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  color: #7d0000;
+}
+.demo-banner .demo-sub { font-size: 9.5pt; font-weight: normal; color: #333; }
+.demo-banner .demo-sub strong { color: #7d0000; }
+
+/* HEADER – diseño con barra lateral de acento */
+.header {
+  background: #2d5a4e;
+  color: white;
+  padding: 36px 48px 30px;
+  position: relative;
+  border-left: 8px solid #4caf8a;
+}
+.header h1 { font-size: 23pt; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 6px; }
+.header .titulo { font-size: 10.5pt; color: #a8d5c2; }
+.header .titulo span { display: inline-block; width: 1px; height: 12px; background: #4caf8a; margin: 0 8px; vertical-align: middle; }
+
+/* LAYOUT – sidebar a la derecha */
+.body-wrap { display: flex; flex-direction: row-reverse; }
+.sidebar {
+  width: 210px;
+  min-width: 210px;
+  background: #f4f7f5;
+  padding: 28px 18px;
+  border-left: 1px solid #d5e5de;
+}
+.main { flex: 1; padding: 28px 36px 28px 40px; }
+
+/* SECTION TITLES */
+.section-title {
+  font-size: 8pt;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #2d5a4e;
+  margin-bottom: 10px;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #4caf8a;
+}
+.section-title:first-child { margin-top: 0; }
+
+/* SIDEBAR */
+.contact-item { font-size: 9.5pt; color: #3a3a3a; margin-bottom: 7px; line-height: 1.4; }
+.contact-item strong { display: block; color: #2d5a4e; font-size: 8pt; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 1px; }
+.sidebar-item { margin-bottom: 8px; font-size: 9.5pt; color: #3a3a3a; }
+.sidebar-item strong { display: block; color: #2d5a4e; font-size: 8.5pt; margin-bottom: 4px; }
+.tag { display: inline-block; background: #2d5a4e; color: white; font-size: 7.5pt; padding: 2px 7px; border-radius: 2px; margin: 2px 2px 2px 0; }
+
+/* IDIOMAS */
+.lang-title { font-weight: bold; font-size: 10pt; color: #2d5a4e; margin-bottom: 5px; }
+.idioma-row { display: flex; justify-content: space-between; font-size: 9pt; margin-bottom: 3px; border-bottom: 1px dotted #c8ddd7; padding-bottom: 2px; }
+.idioma-label { color: #555; }
+.idioma-val { font-weight: bold; color: #2d5a4e; }
+
+/* MAIN CONTENT */
+.perfil-text {
+  font-size: 9.8pt;
+  color: #3a3a3a;
+  line-height: 1.7;
+  text-align: justify;
+  background: #f4f7f5;
+  border-left: 4px solid #4caf8a;
+  padding: 10px 14px;
+  border-radius: 0 4px 4px 0;
+}
+
+.entry { margin-bottom: 16px; }
+.entry-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px; }
+.entry-title { font-weight: bold; font-size: 10pt; color: #2d5a4e; }
+.entry-date {
+  font-size: 8.5pt;
+  color: white;
+  background: #2d5a4e;
+  padding: 1px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+.entry-sub { font-size: 9pt; color: #555; font-style: italic; margin-bottom: 5px; margin-top: 2px; }
+.entry ul { padding-left: 16px; font-size: 9.5pt; color: #3a3a3a; }
+.entry ul li { margin-bottom: 2px; }
+
+.badge {
+  display: inline-block;
+  background: #4caf8a;
+  color: white;
+  font-size: 9pt;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+.poster-item {
+  font-size: 9pt;
+  color: #3a3a3a;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid #4caf8a;
+  background: #f9fbfa;
+  line-height: 1.4;
+}
+
+.print-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: #2d5a4e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 11pt;
+  cursor: pointer;
+  z-index: 999;
+  font-family: sans-serif;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.print-btn:hover { background: #1f3f36; }
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-btn { display: none; }
+  .demo-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 13pt; }
+  .header { padding: 24px 20px 20px; border-left: 6px solid #4caf8a; }
+  .header h1 { font-size: 20pt; }
+  .header .titulo { font-size: 12pt; }
+  .body-wrap { flex-direction: column; }
+  .sidebar { width: 100%; min-width: unset; border-left: none; border-top: 1px solid #d5e5de; padding: 24px 20px; }
+  .main { padding: 24px 20px; }
+  .section-title { font-size: 11pt; margin-top: 26px; }
+  .contact-item { font-size: 12pt; }
+  .contact-item strong { font-size: 10pt; }
+  .sidebar-item { font-size: 12pt; }
+  .tag { font-size: 10pt; padding: 3px 9px; }
+  .entry-title { font-size: 13pt; }
+  .entry-date { font-size: 10pt; }
+  .entry-sub { font-size: 11pt; }
+  .entry ul { font-size: 12pt; }
+  .perfil-text { font-size: 12pt; }
+  .poster-item { font-size: 12pt; }
+  .idioma-row { font-size: 12pt; }
+  .lang-title { font-size: 13pt; }
+  .badge { font-size: 11pt; }
+  .print-btn { font-size: 13pt; padding: 12px 22px; }
+  .demo-banner .demo-title { font-size: 12pt; }
+  .demo-banner .demo-sub { font-size: 10pt; }
+}
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">Guardar como PDF</button>
+
+<div class="demo-banner">
+  <div class="demo-title">⚠️ CV de Demostración – Información Ficticia ⚠️</div>
+  <div class="demo-sub">
+    <strong>Todos los datos, nombre, instituciones, fechas y logros de este currículum son completamente inventados</strong> y han sido creados únicamente con fines ilustrativos.<br>
+    Este documento es un <strong>ejemplo de CV virtual profesional</strong> diseñado para mostrar el servicio de creación de currículums.
+  </div>
+</div>
+
+<div class="header">
+  <h1>Valentina Rocío Méndez Albornoz</h1>
+  <div class="titulo">Licenciada en Psicología<span></span>Orientación en Psicología Educacional y Comunitaria</div>
+</div>
+
+<div class="body-wrap">
+
+  <!-- SIDEBAR DERECHA -->
+  <div class="sidebar">
+    <div class="section-title">Contacto</div>
+    <div class="contact-item"><strong>Teléfono</strong><span style="font-family: Arial, sans-serif;">092 445 781</span></div>
+    <div class="contact-item"><strong>Correo</strong>valentina.mendez&#64;psiedu.uy</div>
+    <div class="contact-item"><strong>LinkedIn</strong>linkedin.com/in/valmendez-psi</div>
+    <div class="contact-item"><strong>Ubicación</strong>Canelones, Uruguay</div>
+    <div class="contact-item"><strong>Nacimiento</strong><span style="font-family: Arial, sans-serif;">14/09/1993 · 32 años</span></div>
+
+    <div class="section-title">Competencias</div>
+    <div class="sidebar-item"><strong>Clínicas</strong>
+      <span class="tag">Psicoterapia infantojuvenil</span>
+      <span class="tag">Terapia familiar sistémica</span>
+      <span class="tag">Orientación vocacional</span>
+      <span class="tag">Intervención en crisis</span>
+    </div>
+    <div class="sidebar-item" style="margin-top:8px;"><strong>Educacional</strong>
+      <span class="tag">Evaluación psicopedagógica</span>
+      <span class="tag">Inclusión educativa</span>
+      <span class="tag">Talleres con familias</span>
+    </div>
+    <div class="sidebar-item" style="margin-top:8px;"><strong>Investigación</strong>
+      <span class="tag">Metodología mixta</span>
+      <span class="tag">Entrevistas en profundidad</span>
+      <span class="tag">Análisis con NVivo</span>
+    </div>
+
+    <div class="section-title">Idiomas</div>
+    <div class="lang-title">Inglés – Nivel B2</div>
+    <div class="idioma-row"><span class="idioma-label">Comprensión</span><span class="idioma-val">Muy bien</span></div>
+    <div class="idioma-row"><span class="idioma-label">Lectura</span><span class="idioma-val">Muy bien</span></div>
+    <div class="idioma-row"><span class="idioma-label">Escritura</span><span class="idioma-val">Bien</span></div>
+    <div class="idioma-row"><span class="idioma-label">Expresión oral</span><span class="idioma-val">Bien</span></div>
+    <div style="margin-top:10px;">
+      <div class="lang-title">Italiano – Nivel A2</div>
+      <div class="idioma-row"><span class="idioma-label">Comprensión</span><span class="idioma-val">Básico</span></div>
+      <div class="idioma-row"><span class="idioma-label">Lectura</span><span class="idioma-val">Básico</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN IZQUIERDA -->
+  <div class="main">
+    <div class="section-title">Perfil Profesional</div>
+    <p class="perfil-text">Psicóloga con ocho años de experiencia en contextos educativos, comunitarios y clínicos. Especializada en el trabajo con niños, adolescentes y sus familias, con énfasis en la promoción de la salud mental en entornos escolares y la atención a situaciones de vulnerabilidad social. Formada en terapia familiar sistémica y orientación vocacional, con trayectoria en instituciones públicas y proyectos de extensión universitaria. Comprometida con una práctica ética, crítica y con perspectiva de género.</p>
+
+    <div class="section-title">Formación Académica</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Licenciada en Psicología</span>
+        <span class="entry-date">2011 – 2017</span>
+      </div>
+      <div class="entry-sub">Facultad de Psicología · Universidad de la República · Montevideo</div>
+      <div class="badge">Promedio: 9.38 / 10</div>
+      <ul style="margin-top:6px;">
+        <li>Trabajo final: "Representaciones de la infancia en dispositivos de atención en salud mental del primer nivel"</li>
+        <li>Prácticas de grado en escuela pública de contexto crítico, Canelones (2016)</li>
+        <li>Extensión universitaria en programa de convivencia escolar (2015–2016)</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Posgrado en Terapia Familiar Sistémica</span>
+        <span class="entry-date">2019 – 2021</span>
+      </div>
+      <div class="entry-sub">Centro de Estudios de la Familia y la Pareja (CEFAP) · Montevideo</div>
+      <ul>
+        <li>Formación teórico-clínica con supervisión quincenal de casos</li>
+        <li>Trabajo integrativo sobre familias en situación de duelo migratorio</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Diplomatura en Género, Derechos y Políticas Públicas</span>
+        <span class="entry-date">2022</span>
+      </div>
+      <div class="entry-sub">FLACSO Uruguay · Modalidad semipresencial</div>
+    </div>
+
+    <div class="section-title">Experiencia Profesional</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Psicóloga Educacional – Escuela Nº 247 "José Enrique Rodó"</span>
+        <span class="entry-date">2018 – Actualidad</span>
+      </div>
+      <div class="entry-sub">CEIP · Administración Nacional de Educación Pública · Las Piedras, Canelones</div>
+      <ul>
+        <li>Evaluación psicopedagógica de niños/as con dificultades de aprendizaje y conducta</li>
+        <li>Coordinación con equipos docentes para diseño de adecuaciones curriculares</li>
+        <li>Talleres mensuales de crianza y convivencia con familias (grupos de 20–35 personas)</li>
+        <li>Articulación con equipos SOCAT, INAU y servicios de salud de la zona</li>
+        <li>Elaboración de informes para juzgados de familia y equipos técnicos externos</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Psicóloga Clínica – Policlínica Barrial "El Pinar"</span>
+        <span class="entry-date">2017 – 2020</span>
+      </div>
+      <div class="entry-sub">Red de Atención Primaria · ASSE · Canelones</div>
+      <ul>
+        <li>Atención psicológica individual a niños, adolescentes y adultos en contexto de policlínica</li>
+        <li>Coordinación de grupo terapéutico para adolescentes con sintomatología ansiosa (12 sesiones)</li>
+        <li>Derivación y seguimiento de casos de violencia doméstica y abuso infantil</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Orientadora Vocacional – Instituto de Secundaria "Dr. Julio Ricaldoni"</span>
+        <span class="entry-date">2020 – 2023</span>
+      </div>
+      <div class="entry-sub">ANEP · Canelones</div>
+      <ul>
+        <li>Proceso de orientación vocacional individual con estudiantes de 5º y 6º año</li>
+        <li>Talleres grupales de exploración de intereses y toma de decisiones (3º y 4º año)</li>
+        <li>Coordinación con adscriptos y equipo de dirección ante situaciones de riesgo psicosocial</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Experiencia en Investigación</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Integrante – Proyecto de Extensión "Escuela y Salud Mental"</span>
+        <span class="entry-date">2021 – 2023</span>
+      </div>
+      <div class="entry-sub">Servicio Central de Extensión · UdelaR · Coordinadora: Prof. Rosario Ibáñez</div>
+      <ul>
+        <li>Diagnóstico participativo de necesidades en salud mental en tres escuelas del interior</li>
+        <li>Diseño e implementación de talleres de promoción del bienestar emocional</li>
+        <li>Producción de informe final con recomendaciones de política educativa</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Publicaciones y Presentaciones</div>
+    <div class="poster-item"><strong>Salud mental infanto-juvenil en el primer nivel de atención: tensiones entre la demanda y los recursos disponibles</strong><br><em>X Jornadas de Psicología Educacional – Montevideo, 2023</em></div>
+    <div class="poster-item"><strong>Familias en duelo migratorio: una propuesta de intervención desde la terapia sistémica</strong><br><em>Congreso Iberoamericano de Terapia Familiar – Bogotá, 2022</em></div>
+    <div class="poster-item"><strong>La orientadora en la escuela: entre la clínica, lo pedagógico y lo institucional</strong><br><em>Revista Uruguaya de Psicología Educacional, Vol. 5, 2021</em></div>
+
+    <div class="section-title">Formación Complementaria</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Curso de Neuropsicología del Desarrollo Infantil</span>
+        <span class="entry-date">2023</span>
+      </div>
+      <div class="entry-sub">Instituto de Neurociencias Aplicadas · Buenos Aires (modalidad virtual)</div>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Taller de Primeros Auxilios Psicológicos en Desastres y Emergencias</span>
+        <span class="entry-date">2020</span>
+      </div>
+      <div class="entry-sub">Cruz Roja Uruguay · Convenio OPS</div>
+    </div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Formación en Entrevista Motivacional</span>
+        <span class="entry-date">2018</span>
+      </div>
+      <div class="entry-sub">Asociación Uruguaya de Psicología de la Salud (AUPS)</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
